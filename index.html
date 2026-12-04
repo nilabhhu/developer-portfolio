@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilabh Roy — Developer Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #243247;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.55rem;
+      color: #f8fafc;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+      width: 22%;
+    }
+
+    tr:last-child td,
+    tr:last-child th {
+      border-bottom: none;
+    }
+
+    .list-clean {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .list-clean li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-clean li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background-color: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-weight: 600;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Nilabh Roy</h1>
+      <p class="subtitle">B.Tech CSE Student &bull; K.R. Mangalam University, Gurugram &bull; Batch 2026&ndash;30</p>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">JavaScript</span>
+        <span class="badge">Linux</span>
+        <span class="badge">Git &amp; GitHub</span>
+        <span class="badge">HTML5 &amp; CSS3</span>
+        <span class="badge">REST APIs</span>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <p>
+          I am a first-year B.Tech Computer Science &amp; Engineering student at K.R. Mangalam University, Gurugram,
+          focused on Full-Stack Web Development and AI-ML engineering. As the AARAMBHATHON 2.0 Winner and Tech Fusion
+          3rd Place awardee, I enjoy turning ideas into working software under real-world constraints. My goal is to
+          build reliable, production-grade web applications and intelligent AI systems.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <h3>CSE103 Lab &mdash; GitHub Collaboration &amp; API Interaction</h3>
+            <p>
+              Hands-on lab repository covering Git branching, pull requests, Bash system reporting, and REST API
+              consumption with curl and Python.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span class="tag">Python &bull; Bash &bull; Git</span>
+            <a href="https://github.com/nilabhhu/cse103-lab-LAB3" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Developer Portfolio Index</h3>
+            <p>
+              Central index of my academic coursework, 6-semester Track A learning roadmap, and live GitHub Pages
+              portfolio website.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span class="tag">HTML5 &bull; CSS3 &bull; Markdown</span>
+            <a href="https://github.com/nilabhhu/developer-portfolio" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>RefCraft Agent</h3>
+            <p>
+              Reference-driven AI design and engineering workflow project focused on structured automation, clean UI
+              synthesis, and iterative quality checks.
+            </p>
+          </div>
+          <div class="project-meta">
+            <span class="tag">AI &bull; Automation &bull; Web</span>
+            <a href="https://github.com/nilabhhu/refcraft-agent" target="_blank" rel="noopener noreferrer">View Repo &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th>Languages</th>
+            <td>Python, JavaScript, HTML5, CSS3, Bash / Shell Scripting</td>
+          </tr>
+          <tr>
+            <th>Tools</th>
+            <td>Git, GitHub, VS Code, Linux Terminal, curl, Postman, Figma</td>
+          </tr>
+          <tr>
+            <th>Concepts</th>
+            <td>File Systems, Process Management, REST APIs, Markdown, OOP</td>
+          </tr>
+          <tr>
+            <th>Platforms</th>
+            <td>HackerRank, LeetCode, freeCodeCamp</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications &amp; Progress</h2>
+      <div class="card">
+        <ul class="list-clean">
+          <li>
+            <div>
+              <strong>HackerRank &mdash; Python (Basic)</strong><br />
+              <span style="color: var(--muted); font-size: 0.9rem;">
+                Profile: <a href="https://www.hackerrank.com/profile/nilabhhu" target="_blank" rel="noopener noreferrer">@nilabhhu</a> &bull; 3 Python challenges solved (25/35 pts)
+              </span>
+            </div>
+            <span class="status-pill">In Progress</span>
+          </li>
+          <li>
+            <div>
+              <strong>LeetCode &mdash; DSA Practice</strong><br />
+              <span style="color: var(--muted); font-size: 0.9rem;">
+                Semester 1 Target: 25+ beginner array, string &amp; loop problems in Python
+              </span>
+            </div>
+            <span class="status-pill">Semester 1 Goal</span>
+          </li>
+          <li>
+            <div>
+              <strong>freeCodeCamp &mdash; Responsive Web Design</strong><br />
+              <span style="color: var(--muted); font-size: 0.9rem;">
+                Building semantic HTML5 &amp; CSS3 foundations alongside CSE103
+              </span>
+            </div>
+            <span class="status-pill">In Progress</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>Learning Roadmap</h2>
+      <div class="card">
+        <p style="margin-bottom: 0.75rem;">
+          <strong>Chosen Specialisation Track (Semester 5+):</strong> Track A &mdash; Software / Full-Stack Development
+          (reviewed with Faculty Mentor Dr. Feroz Ahmed).
+        </p>
+        <a href="https://github.com/nilabhhu/developer-portfolio/blob/main/LEARNING_ROADMAP.md" target="_blank" rel="noopener noreferrer">
+          Read my 6-Semester Learning Roadmap on GitHub &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-links">
+        <a class="contact-btn" href="https://github.com/nilabhhu" target="_blank" rel="noopener noreferrer">GitHub (@nilabhhu)</a>
+        <a class="contact-btn" href="https://www.linkedin.com/in/nilabh-roy-b24802430/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="contact-btn" href="mailto:nilabhhu@gmail.com">nilabhhu@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      Built with HTML &amp; CSS &bull; Hosted on GitHub Pages &bull; Updated December 2026
+    </footer>
+  </div>
+</body>
+</html>
